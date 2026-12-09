@@ -4,7 +4,8 @@
 //
 // Writes to the first tab, in this layout (the header is added only if the tab is empty):
 //   A Date | B Problem (site) | C Problem Link | D Solved on your own | E Learnings | F General ideas
-// A new AC adds a row: date, "atcoder", link (filled green), "Yes", your note. F is left for you.
+// A new AC adds a row: date, site ("atcoder" or "codeforces"), link (filled green), "Yes", your note.
+// F is left for you. Both the AtCoder and Codeforces blind extensions can use the same deployment.
 // If the link is already in column C, only Learnings is updated, so anything else you edit by hand stays.
 
 const HEADERS = ['Date', 'Problem', 'Problem Link', 'Solved on your own', 'Learnings', 'General ideas'];
@@ -22,7 +23,7 @@ function doPost(e) {
     if (i >= 0) {
       sheet.getRange(i + 1, 5).setValue(r.note);
     } else {
-      sheet.appendRow([new Date(r.endedAt), 'atcoder', r.link, 'Yes', r.note]);
+      sheet.appendRow([new Date(r.endedAt), r.site || 'atcoder', r.link, 'Yes', r.note]);
       const row = sheet.getLastRow();
       sheet.getRange(row, 1).setNumberFormat('dd-mm-yy');
       sheet.getRange(row, 3).setBackground(SOLVED_GREEN);

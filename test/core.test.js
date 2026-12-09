@@ -245,7 +245,7 @@ test('sheetRow formats a solved record for the sheet', () => {
   const r = { id: 'abc300_e', contest: 'abc300', letter: 'E', points: 475, difficulty: null,
     openedAt: 0, endedAt: 65000, outcome: 'solved', note: '  dp on digits \n' };
   assert.deepEqual(AB.sheetRow(r), {
-    id: 'abc300_e', contest: 'abc300', letter: 'E', points: 475, difficulty: '', time: '1:05',
+    site: 'atcoder', id: 'abc300_e', contest: 'abc300', letter: 'E', points: 475, difficulty: '', time: '1:05',
     endedAt: 65000, note: 'dp on digits', link: 'https://atcoder.jp/contests/abc300/tasks/abc300_e',
   });
 });

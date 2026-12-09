@@ -69,7 +69,8 @@ After each AC the extension adds a row to the first tab of your sheet, in these 
 
 When you edit the note, only that problem's Learnings cell is updated, so anything you change by hand
 stays. Problems you gave up on are not logged. Solves from before you set this up are uploaded the first
-time. If your sheet uses different columns, change the `appendRow` line in `sheets/Code.gs`.
+time. The [Codeforces version](https://github.com/Arshjeet13/codeforces_blind) can log to the same sheet
+with the same web app URL. If your sheet uses different columns, change the `appendRow` line in `sheets/Code.gs`.
 
 1. Open (or create) the Google Sheet. A header row is added if its first tab is empty.
 2. Click **Extensions → Apps Script**. Delete what is there, paste in [`sheets/Code.gs`](sheets/Code.gs) and save.
