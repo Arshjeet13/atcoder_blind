@@ -55,8 +55,33 @@ You need Google Chrome and an AtCoder account. There is nothing to build.
 | AtCoder username | detected | Used to look up which problems you have solved |
 | Letters to include | D, E, F | Any mix of A to G |
 | Thinking timer | 75 minutes | Locks Editorial and Discuss until it ends. With 0 they stay locked until you reveal |
+| Google Sheet web app URL | empty | Optional. Logs every AC and its note to a Google Sheet (see below) |
 
 Changing the timer affects the next problem, not the current one.
+
+## Logging solves to a Google Sheet (optional)
+
+After each AC the extension adds a row to the first tab of your sheet, in these columns:
+
+| Date | Problem | Problem Link | Solved on your own | Learnings | General ideas |
+| --- | --- | --- | --- | --- | --- |
+| date of the AC | `atcoder` | link (filled green) | `Yes` | your note | left for you |
+
+When you edit the note, only that problem's Learnings cell is updated, so anything you change by hand
+stays. Problems you gave up on are not logged. Solves from before you set this up are uploaded the first
+time. If your sheet uses different columns, change the `appendRow` line in `sheets/Code.gs`.
+
+1. Open (or create) the Google Sheet. A header row is added if its first tab is empty.
+2. Click **Extensions → Apps Script**. Delete what is there, paste in [`sheets/Code.gs`](sheets/Code.gs) and save.
+3. Click **Deploy → New deployment**. Under **Select type** (the gear) choose **Web app**. Set
+   **Execute as** to **Me** and **Who has access** to **Anyone**, then click **Deploy**.
+4. Google asks you to authorize the script. It says the app is unverified, because you wrote it:
+   click **Advanced → Go to (project name)** and allow it. The script can only edit this spreadsheet.
+5. Copy the **Web app URL** (it ends in `/exec`) and paste it into the extension popup.
+
+Keep that URL private: anyone who has it can add rows to your sheet. If it leaks, archive the deployment
+(**Deploy → Manage deployments**) and make a new one. If an upload fails, the popup says why and it
+retries the next time you solve a problem or edit a note.
 
 ## How problems are chosen
 
@@ -73,7 +98,7 @@ Changing the timer affects the next problem, not the current one.
 - Letters are hidden on the problem, Tasks, Submit and submission pages of the current problem's
   contest. "My Score", "Tasks for printing" and the standings are not changed and can give it away.
 - This hides the letter from accidental glances. It does not try to stop you from looking it up.
-- Settings, notes and results stay in your browser. Your AtCoder username is sent to
+- Settings, notes and results stay in your browser, unless you set up the Google Sheet. Your AtCoder username is sent to
   [AtCoder Problems](https://kenkoooo.com/atcoder/) (kenkoooo) to fetch your public submission history.
 
 ## Development

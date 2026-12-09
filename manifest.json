@@ -4,7 +4,7 @@
   "version": "1.0.0",
   "description": "Opens a random unsolved AtCoder Beginner Contest problem with its letter hidden.",
   "permissions": ["storage"],
-  "host_permissions": ["https://kenkoooo.com/*"],
+  "host_permissions": ["https://kenkoooo.com/*", "https://script.google.com/*", "https://script.googleusercontent.com/*"],
   "background": { "service_worker": "background.js" },
   "action": { "default_popup": "popup.html", "default_title": "AtCoder Blind Practice" },
   "content_scripts": [

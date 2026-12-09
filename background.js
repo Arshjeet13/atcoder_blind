@@ -2,7 +2,7 @@
 importScripts('lib/core.js');
 
 const K = 'https://kenkoooo.com/atcoder';
-const DEFAULT_SETTINGS = { username: '', letters: ['D', 'E', 'F'], timerMin: 75 };
+const DEFAULT_SETTINGS = { username: '', letters: ['D', 'E', 'F'], timerMin: 75, sheetUrl: '' };
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 // kenkoooo can add rows or finalize results late, so each refresh re-reads a little overlap.
@@ -121,13 +121,62 @@ async function reveal({ problemId, outcome, endedAt }) {
   };
   records[record.id] = record;
   await set({ records, active: null, lastReveal: record.id });
+  if (outcome === 'solved') syncSheet();
   return { ok: true, record };
+}
+
+// ---- Google Sheet ----
+// Sends every solved record whose note changed since its last upload. One sync at a time;
+// a request that arrives mid-sync makes it run once more afterwards.
+let syncing = null;
+let syncAgain = false;
+function syncSheet() {
+  if (syncing) {
+    syncAgain = true;
+    return syncing;
+  }
+  syncing = (async () => {
+    do {
+      syncAgain = false;
+      await syncOnce();
+    } while (syncAgain);
+  })().finally(() => (syncing = null));
+  return syncing;
+}
+
+async function syncOnce() {
+  const { sheetUrl } = await getSettings();
+  if (!sheetUrl) return;
+  const { records = {} } = await get('records');
+  for (const r of AB.unsynced(records)) {
+    const row = AB.sheetRow(r);
+    try {
+      const res = await fetch(sheetUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain' },
+        body: JSON.stringify(row),
+        signal: AbortSignal.timeout(30000),
+      });
+      const text = await res.text();
+      if (!res.ok || text.trim() !== 'ok') throw new Error(res.ok ? 'unexpected reply (check the deployment access is "Anyone")' : `HTTP ${res.status}`);
+    } catch (e) {
+      await set({ sheetStatus: { error: e.message, at: Date.now() } });
+      return;
+    }
+    const fresh = (await get('records')).records || {};
+    if (fresh[r.id]) {
+      fresh[r.id].sheetNote = r.note || '';
+      await set({ records: fresh });
+    }
+  }
+  await set({ sheetStatus: { at: Date.now() } });
 }
 
 chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
   const handlers = {
     next: () => (nextInFlight ||= nextProblem().finally(() => (nextInFlight = null))),
     reveal: () => reveal(msg),
+    syncSheet: () => syncSheet().then(() => ({ ok: true })),
   };
   const h = handlers[msg.type];
   if (!h) return false;

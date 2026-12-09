@@ -352,11 +352,15 @@
     (document.querySelector('#main-container') || document.body).prepend(box);
   }
 
+  let syncTimer = null;
   async function saveNote(id, text) {
     const { records = {} } = await store.get('records');
     if (!records[id]) return;
     records[id].note = text;
     await store.set({ records });
+    // Upload once typing pauses; the background only sends solved records.
+    clearTimeout(syncTimer);
+    syncTimer = setTimeout(() => chrome.runtime.sendMessage({ type: 'syncSheet' }).catch(() => {}), 2000);
   }
 
   // ---- misc ----
