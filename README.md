@@ -6,6 +6,20 @@ While practicing, I don't want the problem letter to give me an approximate idea
 extension that opens a random problem I haven't solved, on the normal AtCoder site, with the letter
 hidden. When I get AC, it shows me what the problem's letter was.
 
+## Screenshots
+
+**Solving blind:** no letter, no points, no editorial. The timer sits in the bottom left.
+
+![A problem page with the letter, points and editorial links hidden](screenshots/blind-problem.png)
+
+**After AC:** the letter, points, difficulty and time taken, with a box for a note.
+
+![The same page after solving, with a banner showing the letter and difficulty](screenshots/reveal.png)
+
+**The popup:**
+
+![The extension popup with the Next blind problem button and settings](screenshots/popup.png)
+
 ## What it does
 
 - Opens a random unsolved AtCoder Beginner Contest (ABC) problem with its letter, points and URL hidden.
