@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div id="idle">
+    <button id="next" class="big">Next blind problem</button>
+  </div>
+  <div id="busy" hidden>
+    <button id="return" class="big">Return to current problem</button>
+    <button id="giveup">Give up and reveal</button>
+  </div>
+  <p id="msg"></p>
+
+  <fieldset>
+    <legend>Settings</legend>
+    <label>AtCoder username <input id="username" type="text" spellcheck="false"></label>
+    <div>Letters to include</div>
+    <div class="row">
+      <label><input type="checkbox" class="letter" value="A">A</label>
+      <label><input type="checkbox" class="letter" value="B">B</label>
+      <label><input type="checkbox" class="letter" value="C">C</label>
+      <label><input type="checkbox" class="letter" value="D">D</label>
+      <label><input type="checkbox" class="letter" value="E">E</label>
+      <label><input type="checkbox" class="letter" value="F">F</label>
+      <label><input type="checkbox" class="letter" value="G">G</label>
+    </div>
+    <label>Thinking timer (minutes, 0 = off) <input id="timerMin" type="number" min="0" step="1"></label>
+  </fieldset>
+
+  <button id="export">Export notes</button>
+  <p id="history" class="small"></p>
+
+  <script src="lib/core.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

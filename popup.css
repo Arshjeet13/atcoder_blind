@@ -1,0 +1,14 @@
+body { width: 300px; font: 13px system-ui, sans-serif; margin: 10px; }
+button { font-size: 13px; padding: 4px 8px; cursor: pointer; }
+.big { display: block; width: 100%; padding: 12px; font-size: 16px; font-weight: 600; margin-bottom: 6px; }
+#giveup { width: 100%; }
+#msg { color: #b00; min-height: 1em; margin: 6px 0; }
+#msg.ok { color: #555; }
+fieldset { border: 1px solid #ddd; border-radius: 4px; margin: 8px 0; }
+fieldset label { display: block; margin: 6px 0; }
+.row { display: flex; justify-content: space-between; margin: 4px 0 8px; }
+.row label { display: inline-flex; align-items: center; margin: 0; }
+.row input { margin: 0 2px 0 0; }
+input[type=text] { width: 140px; }
+input[type=number] { width: 60px; }
+.small { font-size: 11px; color: #777; }

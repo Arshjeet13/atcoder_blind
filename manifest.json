@@ -1,0 +1,18 @@
+{
+  "manifest_version": 3,
+  "name": "AtCoder Blind Practice",
+  "version": "1.0.0",
+  "description": "Opens a random unsolved AtCoder Beginner Contest problem with its letter hidden.",
+  "permissions": ["storage"],
+  "host_permissions": ["https://kenkoooo.com/*"],
+  "background": { "service_worker": "background.js" },
+  "action": { "default_popup": "popup.html", "default_title": "AtCoder Blind Practice" },
+  "content_scripts": [
+    {
+      "matches": ["https://atcoder.jp/*"],
+      "js": ["lib/core.js", "content.js"],
+      "css": ["content.css"],
+      "run_at": "document_start"
+    }
+  ]
+}
